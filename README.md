@@ -78,7 +78,7 @@ Java 25, Fabric Loader 0.20.1, Minecraft 26.3 전용 서버의 `mods/`에 아래
 | 파일 | 역할 |
 |---|---|
 | `moonlight-0.5.13+26.3.jar` | 방, 퍼즐, 개인 진행, 전용 글꼴과 문양, 입체 모형 |
-| `qfx-engine-0.18.2+26.3.jar` | 광학 판정, 광선, 색광, 수면, 파동 |
+| [`qfx-engine-0.18.2+26.3.jar`](https://repo.biryeong.kim/releases/kim/biryeong/qfx-engine/0.18.2%2B26.3/qfx-engine-0.18.2%2B26.3.jar) | 광학 판정, 광선, 색광, 수면, 파동 |
 | `fabric-api-0.164.0+26.3.jar` | 서버 이벤트 |
 | `polymer-bundled-0.18.8+26.3.jar` | 반응형 블록, 플레이어별 표시, 리소스팩 |
 
@@ -153,11 +153,11 @@ Java 25, Fabric Loader 0.20.1, Minecraft 26.3 전용 서버의 `mods/`에 아래
 
 ## 개발과 검증
 
-`JAVA_HOME`에 JDK 25를 지정한다. 기본 QFX 저장소는 형제 프로젝트 `../QFX/qfx-engine/build/staging-repo`다. 같은 Maven 좌표를 가진 저장소가 다른 곳에 있으면 `-PqfxRepo`로 지정한다. QFX 예제 게임이나 minigame-lib가 필요하지 않다.
+`JAVA_HOME`에 JDK 25를 지정한다. Gradle은 `https://repo.biryeong.kim/releases/`에서 `kim.biryeong:qfx-engine:0.18.2+26.3`을 받는다. QFX 소스를 따로 받을 필요가 없다. 서버에는 아래 빌드 결과물과 함께 위 설치 목록의 엔진 JAR을 넣는다.
 
 ```sh
 ./gradlew build --console=plain
-./gradlew test runGameTest --console=plain -PqfxRepo=/path/to/staging-repo
+./gradlew test runGameTest --console=plain
 node docs/design/verify-puzzles.cjs
 node tools/reference.cjs | cmp - src/test/resources/reference.txt
 node tools/reference.cjs --edges | cmp - src/test/resources/transitions.sha256

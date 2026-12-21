@@ -12,7 +12,7 @@ base {
 
 repositories {
     exclusiveContent {
-        forRepository { maven { url = uri(providers.gradleProperty('qfxRepo').getOrElse('../QFX/qfx-engine/build/staging-repo')) } }
+        forRepository { maven { url = uri('https://repo.biryeong.kim/releases/') } }
         filter { includeModule 'kim.biryeong','qfx-engine' }
     }
     maven { url = 'https://maven.nucleoid.xyz/' }
