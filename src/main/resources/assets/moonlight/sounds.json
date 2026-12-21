@@ -1,0 +1,11 @@
+{
+  "music.adagio": {
+    "sounds": [
+      {
+        "name": "moonlight:music/adagio",
+        "stream": true,
+        "attenuation_distance": 2048
+      }
+    ]
+  }
+}

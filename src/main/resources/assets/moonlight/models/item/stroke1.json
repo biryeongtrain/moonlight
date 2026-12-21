@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"art":"moonlight:item/stroke1","particle":"moonlight:item/stroke1"},"elements":[{"from":[0,0,7.99],"to":[16,16,8.01],"shade":false,"light_emission":15,"faces":{"north":{"texture":"#art","uv":[0,0,16,16]},"south":{"texture":"#art","uv":[0,0,16,16]}}}]}

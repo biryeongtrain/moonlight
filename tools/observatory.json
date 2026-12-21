@@ -1,0 +1,21 @@
+{
+  "title": "완 주   기 록",
+  "verse": "열한 밤이 한 줄의 답장이 되었어요.",
+  "rank": "순위",
+  "player": "이름",
+  "time": "완주 시간",
+  "hints": "힌트",
+  "personal": "내 최고",
+  "current": "이번 완주",
+  "byTime": "시간순으로 보기",
+  "byHints": "힌트순으로 보기",
+  "close": "닫기",
+  "waiting": "첫 번째 이름을 기다리고 있어요.",
+  "newPlayer": "아직 완주 기록이 없어요.",
+  "partial": "첫 방부터 잰 기록만 순위에 남아요.",
+  "place": "위",
+  "people": "명",
+  "count": "회",
+  "unfinished": "달빛이 아직 길을 건너고 있어요.",
+  "clock": "경과"
+}

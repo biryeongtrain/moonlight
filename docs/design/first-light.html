@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월광 · 빛을 익히는 열한 방</title>
+<style>
+:root{color-scheme:dark;--gold:#ebcf94;--soft:#afbecf;--line:#344050;--ink:#edf3f7;--glass:#101c2c;--mix:#f87bde}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(80% 65% at 27% 24%,#142337,#060c16 88%);min-height:100vh;font:16px/1.64 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(1420px,96vw);margin:auto;padding:16px 2vw 24px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:6px 0 17px;border-bottom:1px solid var(--line)}header span{font-size:13px;letter-spacing:.14em;color:#b7c5d4}
+b.brand{font:26px "AppleMyungjo","Batang",serif;letter-spacing:.27em;display:inline-flex;align-items:center;gap:13px;color:var(--gold)}
+.brand:before{content:'';width:26px;height:26px;border-radius:50%;box-shadow:inset 6px -3px 0 var(--gold);transform:rotate(-18deg);border:1px solid #71644e}
+small{font-size:13px;color:#b5c6da}
+.board{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:clamp(22px,3.4vw,60px);align-items:center;margin:28px auto}
+.art{isolation:isolate;position:relative;border:1px solid #354057;background:#081220;border-radius:10px;overflow:hidden}
+svg{display:block;width:100%}
+svg text{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.hit{cursor:pointer;outline:none}.hit:hover .edge,.hit:focus .edge{stroke:#fff;stroke-width:3.5}
+
+
+.beam{opacity:.96;pointer-events:none}
+.lit{filter:url(#bloom)}
+.kicker{font-size:13px;color:var(--gold);letter-spacing:.15em;font-weight:600}
+h1{font:400 clamp(28px,3vw,43px)/1.25 "AppleMyungjo","Batang",serif;margin:10px 0 18px;letter-spacing:-.055em}
+blockquote{margin:0 0 24px;color:#e5e5de;font:clamp(16px,1.33vw,20px)/1.92 "AppleMyungjo","Batang",serif;letter-spacing:-.025em}
+button{cursor:pointer;font:inherit;color:#e2eaf3;background:#101c2b;border:1px solid #3a4656;border-radius:5px;min-height:44px;padding:8px 13px}
+button:hover{border-color:#bead8c}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default}
+
+
+p{margin:7px 0}
+.status{padding:14px 0 15px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.status p{font-size:16px;line-height:1.5;min-height:48px}
+
+#clue{color:#d8d3bf;font-size:15px}
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.dock button{display:grid;text-align:left;padding:10px 12px;gap:2px;border-top:2px solid var(--c);font-weight:600}
+.dock b{font-weight:400;color:var(--soft);font-size:14px}
+.dock button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 10%,#101c2b)}
+.dock i{color:var(--c);font-style:normal;font-size:13px;float:right;margin-top:2px}
+footer{border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+#win{background:linear-gradient(130deg,#173336,#0f2231);border:1px solid #629b9d;border-radius:6px;padding:13px;color:#c3f5ed}
+#win b{font:21px "AppleMyungjo","Batang",serif}
+
+
+@media(max-width:850px){.board{display:flex;flex-direction:column;gap:17px;margin:20px auto;align-items:stretch}
+aside{display:contents}.story{order:-1}blockquote{margin-bottom:0}blockquote br{display:none}h1{margin:5px 0 7px}.dock button{padding:7px 5px;font-size:14px;text-align:center}.dock b{font-size:12px}.dock i{display:none}.dock{gap:4px}.hit text{font-size:23px}.status p{min-height:0}header span{font-size:11px}footer{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hit{cursor:pointer}.hit:hover{filter:brightness(1.5)}
+#rooms{display:flex;gap:5px;flex-wrap:wrap}#rooms button{border:1px solid transparent;background:none;position:relative;color:#a6b4c8;min-width:44px;font:16px Georgia,serif;font-variant-numeric:tabular-nums}
+#rooms button.done:after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;border-radius:50%;background:#71eaa3}
+#rooms button[aria-current=true]{border-color:#a99871;background:#271f1433;color:var(--gold)}
+#rooms button:hover{color:white;background:#233245}
+.guide{color:#c3d0df;border-block:1px solid var(--line);padding:16px 0;line-height:1.77;margin:15px 0}
+#status{font-size:15px;color:#e9cf9a;min-height:50px}
+#clue{margin:15px 0 0;line-height:1.72}
+#poem{white-space:pre-line}
+.dock{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.dock button{padding:9px}.dock span{font-size:15px}
+#win{margin:14px 0}#win button{display:block;margin-top:10px;width:100%}
+#win[hidden]{display:none}.row{flex-wrap:wrap;gap:5px}.row button{font-size:14px}
+button:disabled{opacity:.57}
+@media(max-width:1150px){.dock i{display:none}.dock span{font-size:14px}.dock b{font-size:13px}.dock button{padding:7px 3px;text-align:center}}
+@media(max-width:850px){.board{margin:14px auto}main{padding-top:6px}header{flex-wrap:wrap;padding-bottom:8px;gap:6px}#rooms{order:3;width:100%;justify-content:space-between;gap:0}#rooms button{min-width:0;flex:1;padding:5px}#poem{font-size:16px;line-height:1.55}h1{font-size:25px}#kicker{display:none}.guide{margin:0 0 8px;padding:8px 0;font-size:15px}#status{min-height:0;margin-bottom:10px}.dock span{font-size:13px}.dock b{font-size:12px}.dock[style*="--n: 5"],.dock[style*="--n: 6"]{grid-template-columns:repeat(3,1fr)}.dock[style*="--n: 7"]{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:410px){.dock[style*="--n: 6"]{grid-template-columns:repeat(2,1fr)}b.brand{font-size:21px}}
+
+.tog{display:flex;align-items:center;gap:12px}
+#review{font-size:13px;border-color:#5b5140;color:var(--gold);min-height:36px}
+#review[aria-pressed=true]{background:#30271d}
+#rooms button:disabled{opacity:.32;cursor:default}
+#rooms button:disabled:hover{background:none}
+#rooms{gap:2px}
+#rooms button{min-width:36px;padding:8px}
+.dock button{cursor:pointer}
+.dock button:disabled{opacity:.5;cursor:default}
+.mono .art{border-color:#505050}
+.mono{background:#101010}
+.mono .guide,.mono .row button{filter:grayscale(1)}
+#content [data-do]{touch-action:manipulation}
+@media(max-width:1040px){header{flex-wrap:wrap}#rooms{order:3;width:100%;justify-content:space-between}.tog{gap:8px}}
+@media(max-width:620px){#rooms button{min-width:0;padding:3px;font-size:14px}.dock[style*="--n: 7"]{grid-template-columns:repeat(4,1fr)}.dock[style*="--n: 5"]{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main><header><b class="brand">월광</b><nav id="rooms" aria-label="방 선택"></nav><div class="tog"><span>해결　<b id="statusTop"></b></span><button id="review" aria-pressed="false">전체 보기</button></div></header>
+<div class="board">
+<section><div class="art">
+<svg id="art" viewBox="0 0 820 590" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="광학 도면">
+<defs><radialGradient id="space"><stop stop-color="#1a3048"/><stop offset="1" stop-color="#070e1b"/></radialGradient>
+<filter id="bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="fog" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter></defs>
+<rect width="820" height="590" fill="url(#space)"/>
+<path d="M17 31L31 17H789L803 31V559L789 573H31L17 559Z" fill="none" stroke="#354457"/>
+<g id="dust"></g><g id="content"></g></svg></div>
+<div id="dock" class="dock" aria-label="광학 장치"></div></section>
+<aside><div class="story"><div class="kicker" id="kicker"></div><h1 id="title"></h1><blockquote id="poem"></blockquote></div>
+<div><p id="guide" class="guide"></p><div aria-live="polite"><p id="status"></p><div id="win" hidden><b id="winText"></b><button id="next">다음 방으로</button></div></div>
+<div class="row"><button id="hint">힌트</button><button id="undo">한 수 취소</button><button id="reset">이 방 초기화</button></div><p id="clue" aria-live="polite"></p></div></aside></div>
+<footer><span>장치 버튼 또는 숫자 키　·　Shift와 함께 누르면 반대로 이동　·　전체 보기로 원하는 방 검토</span><span>월광　/　광학 미궁 조작 시안　0.3</span></footer></main>
+<script id="optics">// Discrete model of the eleven rooms. Coordinates start at the upper left.
+const R=1,G=2,B=4,W=7;
+const sky=[[0,2],[1,4],[0,3]], pool=[[0,3],[1,2],[0,3]];
+const corners=[[1,2,4],[1,2,4],[3,5,6],[3,5,6]], panes=[3,6,7,5];
+const sites=[[2,0],[2,1],[4,1],[2,2],[1,3],[2,3],[4,4]];
+const ports=[[4,-1],[1,5],[5,1]];
+const waterMarks=[[1,0,3],[0,1,2],[1,1,0],[1,2,6],[2,0,7]];
+// Each slider moves one unit in the indicated cyclic domain.
+const gears=[[2,2,2],[5,5,5],[3,3,3,3],[5,5,5],[5,5,5,5,5],[2,2,2,2,2,2,2],[4,4,4,4,4,4]];
+const original=[[1,1,1],[0,3,3],[2,0,1,0],[0,0,0],[2,2,2,2,2],[0,1,1,0,1,0,1],[1,2,3,0,0,2]];
+function route(s,i) {
+ let x=-1,y=2*i,dx=1,dy=0;
+ let points=[[x,y]],used=[];
+ for(let n=0;n<104;n++) {
+  x+=dx;y+=dy;
+  if(x<0||x>=5||y<0||y>=5) return {points:[...points,[x,y]],used,ok:x===ports[i][0]&&y===ports[i][1]};
+  const k=sites.findIndex(([a,b])=>a===x&&b===y);
+  if(k>=0){
+   used.push(k);points.push([x,y]);
+   if(s[k]===0) [dx,dy]=[-dy,-dx];else [dx,dy]=[dy,dx];
+  }
+ }
+ return {points,used,ok:false};
+}
+function classic(room,s){
+ switch(room){
+ case 0:{
+  const trays=[0,0,0];s.forEach((v,i)=>trays[v]|=1<<i);
+  return {trays,win:trays[0]===3&&trays[1]===4};
+ }
+ case 1:{
+  const valid=s.map((y,x)=>!sky[x].includes(y)&&!pool[x].includes(4-y));
+  return {valid,win:valid.every(Boolean)};
+ }
+ case 2:{
+  const lamps=s.map((v,k)=>corners[k][v]);
+  const mix=lamps.map((v,k)=>v|lamps[(k+1)%4]);
+  return {lamps,mix,win:mix.every((v,k)=>v===panes[k])};
+ }
+ case 3:{
+  const rows=[1,3,4].map((a,k)=>(a+s[k]+s[(k+2)%3])%5);
+  return {rows,win:rows.every(v=>v===3)};
+ }
+ case 4:{
+  const side=new Set(s),diag=new Set(s.map((v,i)=>v+i));
+  return {side,diag,win:side.size===5&&diag.size===3&&[2,5,6].every(x=>diag.has(x))};
+ }
+ case 5:{
+  const rays=[0,1,2].map(i=>route(s,i));
+  return {rays,win:rays.every(v=>v.ok)};
+ }
+ case 6:{
+  const tiles=Array(9).fill(7),pieces=[];
+  for(let i=0;i<3;i++){
+   const p=[0,1,3,4][s[i*2]],cells=[0,1,4,3].filter((_,k)=>k!==s[2*i+1]).map(j=>j+p);
+   cells.forEach(j=>tiles[j]&=~(1<<i));pieces.push(cells);
+  }
+  const checks=waterMarks.map(([x,y,v])=>tiles[(2-y)*3+x]===v);
+  return {tiles,pieces,checks,win:checks.every(Boolean)};
+ }
+ }
+}
+// Room-local state, represented independently of rendering and time.
+// Inputs in the first four rooms are contextual. The later gears are cyclic.
+const radices=[[4],[8,4],[2,3,3,3],[3,4],...gears.map(a=>a.slice())];
+const starts=[[0],[0,0],[0,0,1,2],[0,0],...original.map(a=>a.slice())];
+radices[4].push(2);starts[4].push(0);
+for(const r of [8,10]){radices[r].push(2);starts[r].push(0)}
+const tileTargets=[B,R,G],archiveKey=B;
+function model(r,s,waterKnown=false){
+ if(r===0)return {win:s[0]===2};
+ if(r===1){
+  const mask=s[0],pending=s[1],active=!!pending&&!(mask&pending);
+  return {mask,pending,active,win:mask===W&&!pending}
+ }
+ if(r===2){
+  const split=!!s[0],received=[0,0,0];
+  if(split)for(let k=0;k<3;k++)received[s[k+1]]|=1<<k;
+  const ok=received.map((v,k)=>v===tileTargets[k]);
+  return {split,received,ok,win:ok.every(Boolean)}
+ }
+ if(r===3){
+  const visible=s[0]===1,input=[0,1,2,4][s[1]];
+  return {visible,input,win:visible&&input===archiveKey};
+ }
+ const trigger=r===8||r===10;
+ const old=classic(r-4,(trigger||r===4)?s.slice(0,-1):s);
+ if(r===4)return {...old,visible:waterKnown||!!s[3],win:old.win&&(waterKnown||!!s[3])};
+ if(trigger)return {...old,active:old.win&&!s.at(-1),win:old.win&&!!s.at(-1)};
+ return old;
+}
+function actions(r){
+ if(r===1)return 4;
+ return radices[r].length;
+}
+function permitted(r,s,k){
+ if(k<0||k>=actions(r)||model(r,s).win)return false;
+ if(r===1)return k===3?model(r,s).active:!(s[0]&(1<<k));
+ if(r===2&&k!==0)return !!s[0];
+ if(r===3&&k!==0)return s[0]===1;
+ if((r===8||r===10)&&k===s.length-1)return model(r,s).active;
+ return true;
+}
+function advance(r,s,k,delta=1){
+ if(!permitted(r,s,k))return s;
+ let a=s.slice();
+ if(r===1){
+  if(k===3)return [s[0]|s[1],0];
+  return [s[0],s[1]===(1<<k)?0:1<<k];
+ }
+ const d=radices[r][k];
+ a[k]=(a[k]+delta+d)%d;
+ return a;
+}
+</script><script>const $=id=>document.getElementById(id);
+const ink=['#09121f','#ff8176','#71eaa3','#ffe081','#79baff','#f3a2e4','#73eae6','#f3f2e5'];
+const gold='#e8c584',dim='#405773',pale='#cad8e9',bg='#0b192b';
+const symbol=['●','△','◇','△◇','≈','△≈','◇≈','△◇≈'];
+const nameOf=['암흑','빨강','초록','노랑','파랑','자홍','청록','흰빛'];
+const names=["달 빛", "흑백", "프리즘", "숨바꼭질", "물가", "발밑의 하늘", "이웃", "한 획", "어깨동무", "마중", "답장"];
+const poems=[
+ "당신을 위한 마음을 달빛과 함께 보낼게요.\n달빛이 당신의 문을 열 수 있게끔.",
+ "흑백이어도 걱정마세요.\n어둡다 해서 색을 잃은건 아니랍니다.",
+ "달빛에는 여러 가지가 숨겨져있어요.\n불, 바다, 그리고 풀 내음이 숨겨져 있죠.",
+ "어둠은 숨기 좋은 곳이에요.\n부끄럼쟁이가 어딘가에 있지않을까요?",
+ "물에 비친 제 얼굴을 알아본 별 하나가 내려갔어요.\n하늘에 남은 둘은 꼭 한 별 같았죠.",
+ "별을 밟지 않게 사뿐사뿐 걸어요.\n발밑에도 하늘이 하나 더 있거든요.",
+ "당신이 어느 모퉁이에 사는지 알 것 같아요.\n양옆 두 창에 당신의 빛이 조금씩 묻어 있거든요.",
+ "당신께 진 마음을 갚고 싶어요.\n한 획만 보태면 밤길이라도 밝혀 드릴 텐데요.",
+ "우리는 다섯이서 걸었어요.\n달빛이 비스듬해지자 그림자들은 셋이서 걸었죠.",
+ "달빛이 늦는 밤이면 저는 마중을 나가요.\n당신이 오던 길을 거꾸로 걷는 거예요.",
+ "달을 조금만 가려 주시겠어요?\n물에 거꾸로 비친 당신의 답장을 읽을 수 있게끔."
+];
+const help=[
+ '세 거울을 돌려 빛을 나눕니다. 물 아래 은색 각인은 움직이지 않습니다.',
+ '아래 버튼으로 하늘의 고리를 움직이면 수면에도 비칩니다. 두 곳의 별은 고정돼 있습니다.',
+ '큰 원이 등입니다. 네모난 창 위쪽은 새긴 무늬, 아래쪽은 지금 들어오는 빛입니다.',
+ '고리 하나에 두 거울이 물려 있습니다. 등에 빛을 담아 글 가까이 옮길 수도 있습니다.',
+ '한 열에 차양이 하나씩 놓여 있습니다. 두 벽에서 흰 자국이 금테 속에만 하나씩 남도록 옮겨 보세요.',
+ '거울은 양면입니다. 오른쪽과 위아래 빈 고리로 같은 무늬의 빛을 보냅니다. 고리에 손을 대면 길을 거꾸로 살펴볼 수 있습니다.',
+ '빛마다 ㄴ자 차양이 하나씩 있습니다. 위치와 각도를 바꿔 수면의 테두리 안에 남은 무늬를 맞춥니다.'
+];
+const hints=[
+ [
+  "달빛은 천창을 지나 누구에게 먼저 닿았을까요?",
+  "거울을 살짝 돌려 보세요. 빛의 끝이 벽을 따라 걷지요.",
+  "그 끝을 기다리는 빈 달이 있어요. 문을 조금 올려다보실래요?"
+ ],
+ [
+  "등 하나를 켜면 정원 한가운데 작은 돌이 대답해요.",
+  "빛이 머무는 동안만 그 돌에 고운 테가 둘러져요. 손을 대 보세요.",
+  "등을 꺼도 정원에 남는 것이 있죠. 아직 잿빛인 곳을 찾아볼까요?"
+ ],
+ [
+  "천창 아래 거울을 돌려 볼까요? 흰 줄기가 스치는 바닥을 봐요.",
+  "바닥에 그려진 모양을 어디선가 보셨지요. 손에 들고 옮겨 보세요.",
+  "갈라진 빛을 한 줄기씩 따라가 보세요. 거울과 흙에는 서로 닮은 무늬가 있어요."
+ ],
+ [
+  "맨 처음 불빛을 받은 거울 너머에, 아직 어두운 거울이 하나 있어요.",
+  "숨었던 무늬가 고개를 내밀면 잠에서 깨어나는 등도 있어요.",
+  "첫 빛이 떠나면 무늬도 숨어 버려요. 그 곁에 다른 빛을 가만히 포개 볼까요?"
+ ],
+ [
+  "은거울에 닿은 빛을 따라가 보세요. 물가에 무엇이 남았나요?",
+  "바닥의 세모와 닮은 유리를 찾아보세요. 흰빛 속에서 어떤 일이 일어날까요?",
+  "물가에 남은 무늬를 거울에서도 찾아보세요. 그러고 나면 누구와 누가 짝이 될까요?"
+ ],
+ [
+  "한쪽 고리가 움직일 때, 같은 세로줄의 다른 고리도 따라가는 걸 보셨나요?",
+  "하늘에서 한 칸 내려오면 물에서는 어디로 갈까요?",
+  "빈자리를 찾았다면 물에도 물어보세요. 짝이 된 고리도 비어 있나요?"
+ ],
+ [
+  "모퉁이에서 등 하나를 바꾸면 두 창의 저녁이 함께 달라져요.",
+  "창 위엔 오래전 새긴 무늬가, 아래엔 방금 도착한 빛이 있어요.",
+  "이웃한 두 창의 윗무늬를 비교해 보세요. 어느 쪽에도 빠지지 않은 무늬가 있나요?"
+ ],
+ [
+  "유리등과 똑같은 그림을 찾아볼까요? 그 아래 빈 줄에 등불을 바꿔 비춰 보세요.",
+  "축 하나를 돌리면 두 줄기가 함께 움직여요. 손잡이에 새긴 무늬를 봐요.",
+  "갚을 것과 밤길을 밝히는 것은 소리가 같아요. 글로 쓸 때만 다른 자리는 어디일까요?"
+ ],
+ [
+  "차양 한 장을 옮기고 오른편 고리와 바닥 가장자리를 번갈아 보세요.",
+  "같은 수를 밟고 선 차양끼리는 비스듬한 빛에 그림자를 포개요.",
+  "가로로 빈 줄이 있나요? 비스듬히 드리운 그림자가 금테 밖에도 남았나요?"
+ ],
+ [
+  "기다리던 빛이 오지 않는다면 출구 고리에 먼저 손을 대 보세요.",
+  "바닥에 남은 발자국과 같은 무늬의 빛을 따라가 볼까요? 둘은 어디서 엇갈리나요?",
+  "한 길을 이었는데 다른 길이 끊겼나요? 두 길이 함께 들르는 거울이 있을 거예요."
+ ],
+ [
+  "금테 속 두 무늬 중 하나는 차양을 돌려도 그대로예요. 어느 쪽일까요?",
+  "달의 윗줄에서 사라진 빛은 물에선 어느 줄을 떠났나요?",
+  "한 조각에서 어떤 빛이 가려졌는지 살펴보세요. 그 그림자가 옆자리에도 걸쳐 있나요?"
+ ]
+];
+const text=(x,y,s,c=pale,size=21,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+c+'">'+s+'</text>';
+const circle=(x,y,r,c=dim,f=bg,w=1.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'"/>';
+const box=(x,y,w,h,c=dim,f=bg,r=5,size=1.4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+size+'"/>';
+const line=(d,c=dim,w=1,da='')=>'<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+da+'"/>';
+const beam=(d,c,w=2.8)=>'<g class="lit" opacity=".44">'+line(d,c,w*3)+'</g>'+line(d,c,w);
+const glow=(x,y,r,c)=>'<g filter="url(#fog)">'+circle(x,y,r,c,c)+'</g>';
+const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const link=(k,str,action='move')=>'<g class="hit" data-do="'+action+'" data-k="'+k+'">'+str+'</g>';
+const coded=(x,y,v,c=ink[v],size=20)=>text(x,y,symbol[v],v?c:pale,size);
+const num=i=>String(i+1).padStart(2,'0');
+const tint=v=>v?ink[v]+'25':ink[0];
+const cols=['△','◇','≈'];
+let room=0,step=0,reveal=-1,lamp=0,near=false;
+const positions=starts.map(a=>a.slice()),cleared=new Set(),backups=starts.map(()=>[]);
+let frozen=false,review=false;
+help.unshift('제단 한가운데의 거울을 돌립니다. 문 위의 빈 고리가 빛을 받으면 길이 열립니다.','광원 하나를 켜고 빛을 받은 돌을 우클릭하세요. 터치나 아래 버튼으로도 누를 수 있습니다.','제단의 흰빛을 삼각 유리에 보냅니다. 그다음 세 거울로 무늬가 같은 테라코타를 비추세요.','불꽃의 빛을 은거울까지 보내 보세요. 거울이 밝히는 면에 프리즘에서 나온 빛 한 줄기를 넣습니다.');
+help[4]='은거울로 물가를 비추면 무늬가 남습니다. 별은 지금 닿은 빛의 수를 보여 줍니다.';
+help[8]='차양을 움직여 두 벽의 금테만 채우세요. 맞으면 가운데 돌을 누릅니다.';
+help[10]='색마다 ㄴ자 차양이 하나씩 있습니다. 금테 속 무늬를 맞추면 달 중심의 돌이 깨어납니다.';
+const traceMark=['△','◇','≈'];
+const pathFill=(d,f,c='none',w=1.5)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const rgba=(d,a)=>'<g opacity="'+a+'">'+d+'</g>';
+const oval=(x,y,a,b,c,f='none',w=1.5)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+function optic(x,y,r,rot,c=gold){
+ const d=Math.cos(rot)*r*.7,e=Math.sin(rot)*r*.7;
+ return circle(x,y,r,c,bg,2)+circle(x,y,r*.86,'#384e62')+line('M'+(x-d)+' '+(y-e)+'l'+2*d+' '+2*e,c,6);
+}
+function terracotta(x,y,t,got=0,z=87){
+ const c=t?ink[t]:dim,q=got===t&&t>0,b=z/2;
+ return (q?glow(x,y,z*.47,c):'')+box(x-b,y-b,z,z,c,t?['','#813a30','#275841','','#344d89'][t]:bg,3,q?4:2)+
+ pathFill('M'+(x-b)+' '+(y-b)+'h'+z+'l-7 7h-'+(z-14)+'Z','#ffffff32')+box(x-b+8,y-b+8,z-16,z-16,c,'none',1)+
+ text(x,y+9,t?symbol[t]:'',q?'white':c,29)+(got?circle(x-b,y,9,pale,ink[got]):'')+(q?line('M'+(x+16)+' '+(y+26)+'l4 4 8 -10',ink[7],2.5):'');
+}
+function roomArt(r,s,m,button){
+ let p='',status='';
+ if(r===0){
+  const [xx,yy]=[[149,352],[254,200],[669,255],[578,427]][s[0]];
+  p+=times(7,k=>oval(410,435,257+k*45,50+k*17,'#243950'))+times(9,k=>line('M410 328L'+(k*142-160)+' 590','#233a50'));
+  p+=line('M57 388V164Q130 34 203 164V388M84 388V172Q130 76 176 172V388',dim,2)+
+  times(4,k=>line('M'+(298+74*k)+' 370V59',dim,1,'3 12'))+
+  pathFill('M590 413V245Q669 85 748 245V413Z',m.win?'#fff1c9':'#0c1625',gold,2)+
+  line('M603 414V249Q669 115 735 249V414M669 241V410',gold,1)+text(669,452,'다음 방 입구',pale,22)+
+  oval(410,426,126,43,dim,'#152438')+oval(410,408,106,32,gold,'#18293c')+box(369,331,82,80,dim,'#1a2d42')+oval(410,332,66,23,pale,'#18293c')+
+  glow(410,60,48,ink[7])+oval(410,55,75,21,gold,ink[7])+pathFill('M386 55H434L461 308H359Z','#ffeecd14')+
+  beam('M410 55V299L'+xx+' '+yy,ink[7],4)+glow(xx,yy,19,ink[7])+circle(xx,yy,5,pale,ink[7])+
+  circle(669,255,33,gold,m.win?ink[7]:bg,3)+circle(669,255,23,pale,'none')+
+  link(0,optic(410,299,46,(Math.PI/2+Math.atan2(yy-299,xx-410))/2))+text(410,515,'중앙 제단',gold,25);
+  button('제단 거울 돌리기','눈금 '+(s[0]+1)+' / 4');
+  status=m.win?'고리에 흰빛이 닿았습니다.':'빛이 '+['왼쪽 벽','기둥','입구','바닥'][s[0]]+'에 닿습니다.';
+ }
+ if(r===1){
+  let {mask,pending,active}=m;
+  const red=!!(mask&1),green=!!(mask&2),blue=!!(mask&4);
+  const steel='#bababa',dark='#222222',sky=blue?'#173561':'#252525',pool=blue?'#123a5e':'#282828';
+  const stone=(d,f)=>pathFill(d,f,'#7b7b7b',1);
+  p+=box(0,0,820,590,'#101010','#101010',0)+box(20,20,780,550,'#696969','#1a1a1a',4);
+  p+=box(121,43,578,333,'none',sky,2)+glow(410,193,77,blue?'#638fba':'#727272')+circle(410,186,71,'#cdcdcd','#ededed');
+  p+=times(85,k=>circle(130+(k*96.1)%560,60+((k*31.6)*(k+3))%193,.8,'none','#d1d1d1'));
+  p+=pathFill('M110 267L210 204 277 264 326 245 393 298 516 215 564 232 675 174 710 237V390H110Z',blue?'#1b344c':'#333333')+
+  pathFill('M110 316L300 261 460 315 600 246 709 287V380H110Z',blue?'#102638':'#1b1b1b');
+  p+=box(22,370,776,189,'none',pool)+times(67,k=>line('M'+(37+(133*k)%680)+' '+(383+k*11%170)+'h'+(18+k*14%44),blue?'#367aa1':'#555555',1.6));
+  p+=times(13,i=>line('M'+(365+(i*19)%34)+' '+(415+10*i)+'h'+(72-3*i),blue?'#8ecff1':'#898989',2));
+  for(let side=0;side<2;side++){
+   p+='<g transform="translate('+(side?820:0)+' 0) scale('+(side?-1:1)+' 1)">'+
+   box(21,41,139,334,'none','#181818',0)+box(101,70,43,321,'#787878','#262626')+
+   box(88,356,70,20,steel,'#383838')+box(93,74,60,19,steel,dark)+
+   pathFill('M60 377Q164 324 165 247L196 195L194 248Q177 357 119 398Z','#303030','#9b9b9b')+
+   line('M158 274Q201 260 252 220L309 203M183 228L155 162 103 128M178 302L268 259 313 258M124 321L80 250 51 220','#aaa',4)+
+   line('M140 352L224 297 288 328M222 299L269 284M160 369L267 348','#878787',3);
+   p+=times(29,k=>{
+    const X=80+(k*61)%205,Y=301+(k*31)%62;
+    return '<ellipse transform="rotate('+((k*59)%120-60)+' '+X+' '+Y+')" cx="'+X+'" cy="'+Y+'" rx="18" ry="7" fill="'+(green?['#398555','#82c983','#58ae78'][k%3]:['#515151','#989898','#717171'][k%3])+'"/>'});
+   for(let [x,y] of [[93,134],[144,153],[161,173],[188,205],[221,239],[250,224],[292,203],[65,232],[101,270],[194,269],[275,250],[314,255]]){
+    p+=times(5,k=>circle(x+Math.cos(k*1.256)*10,y+Math.sin(k*1.256)*10,8,'none',red?['#e34551','#fa6872','#b92b3c'][k%3]:['#7a7a7a','#aeaeae','#555555'][k%3]))+circle(x,y,4,'none',red?'#fff3cf':'#dedede')
+   }
+   p+='</g>';
+  }
+  p+=stone('M230 447L300 388H520L590 447V463H230Z','#262626')+box(286,372,248,43,'#989898','#3b3b3b')+box(311,349,198,39,'#acacac','#2e2e2e');
+  const c=active?ink[pending]:'#939393';
+  p+=pathFill('M405 252L372 413H481L441 252Z','#111111a3');
+  for(let k=0;k<3;k++){
+   const x=248+k*162,t=1<<k,lit=!!(mask&t),on=pending===t,hue=(lit||on)?ink[t]:steel;
+   if(on)p+=beam('M'+x+' 79L410 323',hue,4);
+   p+=link(k,circle(x,79,33,hue,dark,2)+text(x,89,lit?'✓':symbol[t],hue,27));
+   button(['삼각','마름모','물결'][k]+' 등',lit?'복원됨':on?'비추는 중':'켜기',hue);
+  }
+  p+=link(3,(active?glow(410,318,66,c):'')+box(356,263,108,108,c,active?tint(pending):'#383838',1,3)+box(364,271,92,92,c,active?'#1a1a1a':'#414141',1)+
+     (active?line('M410 275L452 317 410 359 368 317Z',c,2)+text(410,328,symbol[pending],c,34):m.win?text(410,327,'✓',steel,37):line('M365 312H455M390 272V310M419 313V361','#646464',2)));
+  p+=box(263,484,294,47,'none','#101010bf',3)+text(410,515,m.win?'세 빛이 돌아왔다':active?'새겨진 돌　·　우클릭':'그늘에 잠긴 돌','#ffffff',23);
+  button('돌 누르기',active?'우클릭':'잠김',c);
+  status='돌아온 색　'+([1,2,4].filter(t=>mask&t).map(v=>nameOf[v]).join(' · ')||'없음')+(active?'　 /　'+nameOf[pending]+' 빛이 돌에 닿았습니다.':'');
+ }
+ if(r===2){
+  p+=text(133,65,'입사 거울',gold)+text(645,65,'테라코타',gold)+
+   beam('M124 88V292L'+(m.split?'282 292':'70 435'),ink[7],3)+link(0,optic(124,292,37,m.split?.785:1.76))+
+   pathFill('M202 362L268 181 346 362Z','#2a4359',pale,2)+line('M202 362L275 303 346 362M275 303L268 181',pale,1.8)+
+   text(271,409,'프리즘',pale);
+  button('제단 거울',m.split?'프리즘':'바닥');
+  let add='';
+  for(let i=0;i<3;i++){
+   const y=153+141*i,c=ink[1<<i],dy=153+s[i+1]*141;
+   if(m.split)p+=beam('M270 292L433 '+y+'L659 '+dy,c,2.5);
+   const a=(Math.atan2(y-292,163)+Math.atan2(dy-y,226))/2;
+   add+=link(i+1,optic(433,y,33,a,m.split?c:dim)+text(433,y-44,m.split?cols[i]:'',c,25))+
+    terracotta(702,y,tileTargets[i],m.received[i]);
+   button(m.split?['삼각','마름모','물결'][i]+' 거울':'갈래 '+(i+1),m.split?['위','가운데','아래'][s[i+1]]:'아직 어두움',m.split?c:pale);
+  }
+  p+=add+text(410,537,m.split?'테라코타에 맞은 빛　'+m.ok.filter(Boolean).length+' / 3':'하나의 흰빛',gold,24);
+  status=m.split?'위에서부터 닿은 빛　'+m.received.map(v=>v?symbol[v]:'·').join('　'):'아직 삼각 유리에 빛이 닿지 않습니다.';
+ }
+ if(r===3){
+  const a=s[0],b=s[1];
+  p+=text(171,73,'불꽃',gold)+text(453,76,'은거울',gold)+text(685,73,'가려진 벽',pale);
+  p+=glow(121,181,40,'#f88541')+pathFill('M121 209Q72 189 121 123Q116 149 142 154Q176 203 121 209Z','#ffaa53',gold)+pathFill('M121 202Q104 187 125 157Q125 170 138 181L135 197Z','#fff9cd')+
+   line('M81 213H168M97 223H151M124 223V289M93 290H156',gold,4)+beam('M142 181H275L'+['300 75','452 134','333 280'][a],gold)+link(0,optic(275,181,30,[-.67,-.13,.53][a],gold))+
+   optic(452,134,38,.27,pale);
+  p+=line('M90 453H575M90 519H575M205 342V539M386 342V539',dim,1,'3 8');
+  if(m.visible)p+=beam('M452 134L681 291',ink[7],3)+glow(681,292,82,'#6689ca');
+  for(let j=0;j<3;j++){
+   const y=353+j*69,t=1<<j;
+   p+=beam('M92 '+y+'H273',ink[t])+coded(60,y+6,t,ink[t],22)+link(j+1,circle(288,y,21,b===j+1?ink[t]:dim,b===j+1?ink[t]:bg)+text(288,y+6,symbol[t],b===j+1?bg:pale,18),'select');
+  }
+  if(b)p+=beam('M309 '+(284+b*69)+'L484 420L632 292',ink[m.input],3.4);
+  p+=box(617,228,130,130,dim,bg,2)+
+   (m.visible?terracotta(682,293,archiveKey,m.input,106):times(3,i=>box(624,236+i*38,116,36,dim,'#27374a',1))+
+    line('M673 236V271M701 275V308M654 312V345',dim,2))+
+   text(680,398,m.visible?'드러난 면':'어두운 면',m.visible?ink[4]:pale)+text(256,554,'분광된 세 갈래',pale);
+  button('불빛 거울',['벽','은거울','바닥'][a]);
+  button('보낼 빛',m.visible?b?symbol[m.input]+'　'+nameOf[m.input]:'없음':'먼저 면을 찾기',m.visible&&b?ink[m.input]:pale);
+  status=m.visible?(b?'비춘 빛　'+symbol[m.input]+'　 /　 흙의 무늬　'+symbol[archiveKey]:'이제 흙에 새긴 결을 볼 수 있습니다.'):'돌 아래의 무늬가 보이지 않습니다.';
+ }
+ return {paper:p,ctrl:[],status};
+}
+
+function draw(s,m){
+ let paper='',ctrl=[],status='',add='',x,y;
+ const button=(label,value,c=gold)=>ctrl.push([label,value,c]);
+ if(room<4){const v=roomArt(room,s,m,button); v.ctrl=ctrl; return v;}
+ switch(room-4){
+ case 0:{
+ const dest=[[600,163],[600,425]];
+ paper+=beam('M29 290H163',ink[7])+line('M93 335L155 222 216 335Z M155 222L167 312 93 335 M167 312L216 335',pale,1.5);
+ paper+=text(153,374,'프리즘')+line('M469 292H778','#65819b',1.2,'6 7');
+ for(let i=0;i<3;i++){
+  const px=[310,350,310][i],py=[100,290,473][i],[xx,yy]=dest[s[i]],c=ink[1<<i];
+  paper+=beam('M162 290L'+px+' '+py+'L'+xx+' '+yy,c);
+  const angle=(Math.atan2(py-290,px-162)+Math.atan2(yy-py,xx-px))/2;
+  const a=Math.cos(angle)*25,b=Math.sin(angle)*25;
+  add+=link(i,circle(px,py,39,gold)+circle(px,py,31,c)+line('M'+(px-a)+' '+(py-b)+'l'+a*2+' '+b*2,c,5)+text(px,py-49,cols[i],c,26));
+  button(['삼각','마름모','물결'][i],['하늘','수면'][s[i]],c);
+ }
+ for(let i=0;i<2;i++){
+  const [x,y]=dest[i],v=m.trays[i];
+  paper+=glow(x,y,64,ink[v])+circle(x,y,94,'#99825e','none')+circle(x,y,74,pale,ink[v])+
+  coded(x,y+9,v,v?bg:pale,26)+text(x,y-104,i?'수면  ☆':'하늘  ☆ ☆',gold);
+  if(i===1)paper+=text(x,y+126,m.visible?'각인  ≈':'가려진 면',pale,24)+line('M537 510H664M553 516H647',gold,1);
+ }
+ paper+=link(3,optic(126,135,35,s[3]?.24:1.2)+text(126,74,'은거울',pale));if(s[3])paper+=line('M151 154L601 514',gold,1.8,'4 7');button('은거울',s[3]?'수면':'벽');
+ status='하늘  '+(symbol[m.trays[0]]||'')+'　 /　 수면  '+symbol[m.trays[1]];
+ break}
+ case 1:{
+ paper+=line('M60 295H760',gold,2)+text(99,150,'하늘',gold)+text(99,447,'수면',gold);
+ for(let i=0;i<3;i++){
+  const x=250+i*160,c=ink[1<<i],a=67+s[i]*47;
+  paper+=line('M'+x+' 40V550',dim,1,'3 7')+beam('M'+x+' '+a+'V'+(590-a),c,1.4);
+  for(let j=0;j<5;j++){
+   const y=67+j*47;
+   paper+=link(i,box(x-62,y-21,124,42,dim,'#10253abf')+box(x-62,590-y-21,124,42,dim,'#0b202cbc'));
+   if(sky[i].includes(j))paper+=link(i,text(x,y+10,'✦',ink[7],30));
+   if(pool[i].includes(4-j))paper+=link(i,text(x,590-y+10,'✦',ink[7],30));
+  }
+  paper+=link(i,circle(x,a,19,c,'none',3)+circle(x,590-a,19,c,'none',3)+text(x+42,a+8,cols[i],c,22));
+  button(['왼쪽','가운데','오른쪽'][i],(s[i]+1)+'번째 줄',c);
+ }
+ paper+=text(712,155,'✦',ink[7],28)+text(712,189,'고정된 별')+text(712,409,'○',ink[4],27)+text(712,445,'비친 고리');
+ status='하늘의 고리　'+s.map(k=>k+1).join(' · ')+'　 /　 물속　'+s.map(k=>5-k).join(' · ');break}
+ case 2:{
+ const xy=[[188,105],[632,105],[632,476],[188,476]];
+ for(let i=0;i<4;i++){
+  let [x,y]=xy[i],[xx,yy]=xy[(i+1)%4],a=(x+xx)/2,b=(y+yy)/2,l=m.lamps[i],v=m.mix[i],t=panes[i];
+  paper+=beam('M'+x+' '+y+'L'+a+' '+b,ink[l])+beam('M'+xx+' '+yy+'L'+a+' '+b,ink[m.lamps[(i+1)%4]]);
+  paper+=box(a-67,b-59,134,118,ink[t],bg,8,3)+box(a-55,b-3,110,51,ink[v],tint(v))+coded(a,b-20,t,ink[t],22)+coded(a,b+32,v,ink[v],23);
+  add+=link(i,glow(x,y,38,ink[l])+circle(x,y,57,ink[l])+text(x,y-7,'ABCD'[i],pale,20)+coded(x,y+27,l,ink[l],25));
+  button('ABCD'[i]+' 등',symbol[l],ink[l]);
+ }
+ paper+=text(410,266,'창의 각인',gold,23)+text(410,310,'─────',dim,19)+text(410,352,'도착한 빛',pale,23);
+ status='창에 닿은 빛　'+m.mix.map(v=>symbol[v]).join('　');break}
+case 3:{
+ const gy=[98,170,244,304,408];
+ paper+=box(274,32,277,439,gold,'#212a34',8)+line('M335 90V214H435V90M335 150H435M494 68V240M334 336H484M409 336Q408 388 327 438M409 336Q420 395 490 438',ink[7],13);
+ const bands=gy.map(()=>0);
+ m.rows.forEach((v,i)=>{
+  bands[v]|=1<<i;const y=157+i*104,c=ink[1<<i];
+  paper+=beam('M114 '+y+'L272 '+gy[v],c,2.2)+circle(104,y,29,c)+text(104,y+8,cols[i],c,22);
+  button(['△  ◇','◇  ≈','≈  △'][i]+' 축','한 칸 이동',pale);
+ });
+ gy.forEach((y,j)=>{
+  paper+=line('M279 '+y+'H548',dim,1,'3 8')+text(586,y+8,String(j+1),pale,21);
+  if(bands[j])paper+=beam('M276 '+y+'H366',ink[bands[j]],2)+beam('M366 '+y+'H448',ink[bands[j]],10);
+ });
+ paper+=text(700,68,'유리등',gold,22)+glow(700,near?388:170,28,ink[lamp?6:3])+circle(700,near?388:170,39,ink[lamp?6:3])+coded(700,near?397:179,lamp?6:3,ink[lamp?6:3],23)+
+ line('M624 463H774',pale,1.5)+text(412,539,near?(lamp?'소리로는 꼭 닮았지요. 글자 끝을 보세요.':'세 빛이 포개지면 획은 흰빛을 띤다.'):'﹏　　　　﹏　　　　﹏',near?ink[lamp?6:3]:pale,26);
+ button('등불 바꾸기',lamp?'◇≈':'△◇',ink[lamp?6:3]);button(near?'등불 떼기':'가까이 대기',near?'가까이':'멀리',gold);
+ status='△ '+(m.rows[0]+1)+'번째　 ◇ '+(m.rows[1]+1)+'번째　 ≈ '+(m.rows[2]+1)+'번째';break}
+ case 4:{
+ const n=70,oy=85,ox=182;
+ paper+=text(ox+2*n,38,'다섯 개의 차양',pale)+text(663,51,'가로',gold)+text(380,461,'사선',gold);
+ for(let j=0;j<5;j++){
+  let y=oy+n*j;
+  paper+=line('M137 '+y+'H647',dim,1,'3 5')+box(631,y-21,60,42,gold,m.side.has(j)?ink[7]:bg,4)+text(724,y+7,String(j+1));
+ }
+ for(let d=0;d<9;d++){
+  let a=Math.max(0,d-4),b=Math.min(4,d),x=100+70*d;
+  paper+=line('M'+(ox+n*a-23)+' '+(oy+n*b+23)+'L'+(ox+n*b+23)+' '+(oy+n*a-23),'#668098',1.3,'4 7');
+  paper+=box(x-23,481,46,45,[2,5,6].includes(d)?gold:dim,m.diag.has(d)?ink[7]:bg,3,[2,5,6].includes(d)?4:1)+text(x,557,''+(d+1),pale,19);
+ }
+ for(let i=0;i<5;i++){
+  const x=ox+n*i;
+  for(let j=0;j<5;j++){
+   let y=oy+n*j;
+   paper+=link(i,circle(x,y,24,s[i]===j?gold:dim,s[i]===j?'#c7aa72':'#0e2031')+text(x,y+7,''+(i+j+1),s[i]===j?bg:pale,18));
+  }
+  button('ABCDE'[i]+' 열',(s[i]+1)+'번째 줄');
+  paper+=text(x,427,'ABCDE'[i],pale,19);
+ }
+ paper+=link(5,terracotta(707,439,0,0,70)+text(707,446,m.active?'✦':m.win?'✓':'·',gold,26));button('돌 누르기',m.active?'우클릭':m.win?'완료':'잠김');
+ status='가로 '+m.side.size+'개　 /　 사선 '+m.diag.size+'개　 ·　 칸의 수가 사선 번호입니다.';break}
+ case 5:{
+ const X=n=>410+n*87-174,Y=n=>292+n*81-162;
+ for(let i=0;i<5;i++)paper+=line('M'+X(i)+' 92V492M198 '+Y(i)+'H622',dim,1,'4 6');
+ m.rays.forEach((ray,i)=>{
+  const c=ink[1<<i],d='M'+ray.points.map(([x,y])=>[X(x),Y(y)].join(' ')).join('L');
+  let [a,b]=ports[i];
+  paper+=beam(d,c);
+  add+=circle(X(-1),Y(i*2),25,c,tint(1<<i))+coded(X(-1),Y(2*i)+8,1<<i,c,25);
+  add+=link(i,circle(X(a),Y(b),30,c,bg,2.5)+circle(X(a),Y(b),23,c,ray.ok?c:bg)+text(X(a),Y(b)+8,cols[i],ray.ok?bg:c,23),'back');
+ });
+ if(reveal>=0){
+  const [a,b]=ports[reveal],v=routeReverse(a,b,s);
+  paper+=line('M'+v.map(([x,y])=>[X(x),Y(y)].join(' ')).join('L'),ink[7],5,'4 11');
+ }
+ sites.forEach(([a,b],i)=>{
+  const x=X(a),y=Y(b),v=s[i]?18:-18;
+  add+=link(i,circle(x,y,30,gold)+line('M'+(x-18)+' '+(y-v)+'L'+(x+18)+' '+(y+v),ink[7],5)+text(x-32,y-19,String(i+1),gold,20));
+  button(String(i+1),s[i]?'＼':'／');
+ });
+ status=reveal>=0?cols[reveal]+' 출구에서 본 경로입니다. 다시 누르면 점선이 사라집니다.':'도착한 빛　'+(m.rays.map((v,i)=>v.ok?cols[i]:'·').join('　'));
+ break}
+ case 6:{
+ const dx=94,dy=80;
+ paper+=text(88,145,'하늘',gold)+text(88,453,'수면',gold)+line('M35 292H505',gold,1.5);
+ for(let i=0;i<9;i++){
+  const x=259+(i%3)*dx,y=69+Math.floor(i/3)*dy,v=m.tiles[i],u=586-y;
+  let mark=waterMarks.find(([a,b])=>a===i%3&&b===2-Math.floor(i/3));
+  paper+=box(x-43,y-36,86,72,dim,tint(v))+coded(x,y+8,v,ink[v],22);
+  if(!mark)paper+=box(x-43,u-36,86,72,'#314963','#112235')+text(x,u+7,'﹏',dim);
+  else paper+=box(x-44,u-38,88,76,gold,tint(v),4,2)+coded(x,u-7,mark[2],gold,20)+line('M'+(x-31)+' '+u+'h62',dim)+coded(x,u+25,v,ink[v],20);
+ }
+ m.pieces.forEach((piece,i)=>{
+  const x=649,y=84+i*199,c=ink[1<<i];
+  paper+=text(555,y+9,cols[i],c,24)+link(i*2,times(9,j=>box(x-47+32*(j%3),y-47+32*Math.floor(j/3),29,29,dim,piece.includes(j)?c:bg,3)));
+  paper+=text(x,y+77,['삼각','마름모','물결'][i]+' 차양',c,18);
+  button(cols[i]+' 위치',['좌상','우상','좌하','우하'][s[i*2]],c);
+  button(cols[i]+' 회전',(s[i*2+1]*90)+'°',c);
+ });
+ paper+=link(6,circle(353,149,34,m.active?gold:dim,'transparent',m.active?4:1));button('중심 누르기',m.active?'우클릭':m.win?'완료':'잠김');
+ status='물속 금테　위는 각인, 아래는 비친 빛입니다. ●는 어둠입니다.';break}
+ }
+ return {paper:paper+add,ctrl,status}
+}
+function routeReverse(x,y,s){
+ let dx=x===5?-1:0,dy=y===5?-1:y===-1?1:0,points=[[x,y]];
+ for(let j=0;j<104;j++){
+  x+=dx;y+=dy;if(x<0||y<0||x>4||y>4){points.push([x,y]);break}
+  const i=sites.findIndex(([a,b])=>a===x&&b===y);
+  if(i<0)continue;points.push([x,y]);
+  if(s[i]) [dx,dy]=[dy,dx];else [dx,dy]=[-dy,-dx];
+ }
+ return points;
+}
+let waterKnown=false;
+function paint(){
+ const s=positions[room],m=model(room,s,waterKnown),out=draw(s,m);
+ if(room===4&&m.visible)waterKnown=true;
+ frozen=m.win;
+ if(frozen)cleared.add(room);
+ document.body.classList.toggle('mono',room===1);
+ $('content').innerHTML=out.paper;
+ $('dock').style.setProperty('--n',out.ctrl.length);
+ if($('dock').children.length!==out.ctrl.length){
+  $('dock').innerHTML=out.ctrl.map((_,k)=>'<button type="button" data-k="'+k+'" id="choice'+k+'"></button>').join('');
+ }
+ out.ctrl.forEach(([name,value,c],k)=>{
+  let b=$('choice'+k);
+  b.innerHTML='<span><i>'+(out.ctrl.length>1&&name!==String(k+1)?k+1:'')+'</i>'+name+'</span><b>'+value+'</b>';
+  b.style.setProperty('--c',c);b.disabled=frozen||(!(room===7&&k>=3)&&!permitted(room,s,k));
+  b.setAttribute('aria-label',name+' '+value+' 키 '+(k+1));
+ });
+ $('status').textContent=out.status;$('win').hidden=!frozen;
+ $('hint').disabled=frozen;$('undo').disabled=!backups[room].length;
+ if(m.active&&(room===8||room===10))$('status').textContent='돌의 테두리가 밝아졌습니다. 지금 우클릭하세요.';
+ if(frozen){$('clue').textContent='';$('winText').textContent=cleared.size===names.length?'열한 문이 모두 열렸습니다.':'문이 열렸습니다.'}
+ $('next').textContent=cleared.size===names.length?'첫 방 보기':room===names.length-1?'남은 방 보기':'다음 방으로';
+ $('rooms').querySelectorAll('button').forEach((b,i)=>{
+  b.disabled=!(review||i===room||i===0||Array.from({length:i},(_,j)=>j).every(j=>cleared.has(j)));b.classList.toggle('done',cleared.has(i));b.setAttribute('aria-current',String(i===room));
+ });
+ $('statusTop').textContent=cleared.size+' / '+names.length;
+}
+function switchRoom(n){
+ room=n;step=0;lamp=0;near=false;reveal=-1;
+ $('kicker').textContent='천문대　 /　'+num(room);
+ $('title').textContent=names[room];$('poem').textContent=poems[room];
+ $('guide').textContent='게임에서는 /힌트로 쪽지를 한 장씩 펼쳐요.';$('clue').textContent='';$('hint').textContent='힌트';
+ $('art').setAttribute('aria-label',names[room]+' 광학 도면');
+ document.title='월광 · '+num(room)+' '+names[room];
+ paint();
+}
+function turn(k,delta=1){
+ if(frozen||k<0)return;
+ if(room===7&&k>=3&&k<5){
+  if(k===3)lamp=1-lamp;else near=!near;
+ }else{
+  const s=positions[room],next=advance(room,s,k,delta);
+  if(s===next)return;
+  backups[room].push(s.slice());if(backups[room].length>128)backups[room].shift();
+  positions[room]=next;
+ }
+ paint();
+}
+$('review').onclick=()=>{review=!review;$('review').setAttribute('aria-pressed',String(review));$('review').textContent=review?'순서대로':'전체 보기';if(!review){let n=names.findIndex((_,i)=>!cleared.has(i));if(n>=0){switchRoom(n);return}}paint()};
+$('content').oncontextmenu=e=>{
+ const g=e.target.closest('[data-do]');
+ if(g&&((room===1&&+g.dataset.k===3)||(room===8&&+g.dataset.k===5)||(room===10&&+g.dataset.k===6))){e.preventDefault();turn(+g.dataset.k)}
+};
+$('rooms').innerHTML=names.map((n,i)=>'<button title="'+n+'" aria-label="'+(i+1)+'번 '+n+'" data-k="'+i+'">'+num(i)+'</button>').join('');
+$('rooms').onclick=e=>{const b=e.target.closest('button');if(b)switchRoom(+b.dataset.k)};
+$('content').onclick=e=>{
+ const g=e.target.closest('[data-do]');if(!g)return;
+ let k=+g.dataset.k;if(g.dataset.do==='back'){reveal=reveal===k?-1:k;paint()}else if(g.dataset.do==='select'&&room===3){let d=(k-positions[3][1]+4)%4;if(d)turn(1,d)}else turn(k,e.shiftKey?-1:1)
+};
+$('dock').onclick=e=>{const b=e.target.closest('button');if(b)turn(+b.dataset.k,e.shiftKey?-1:1)};
+$('undo').onclick=()=>{const s=backups[room].pop();if(s){positions[room]=s;paint()}};
+$('reset').onclick=()=>{if(room===4)waterKnown=false;positions[room]=starts[room].slice();backups[room]=[];switchRoom(room)};
+$('hint').onclick=()=>{$('clue').textContent=hints[room][step];step=(step+1)%3;$('hint').textContent=step===0?'첫 힌트':'다음 힌트'};
+$('next').onclick=()=>switchRoom(cleared.size===names.length?0:room===names.length-1?names.findIndex((_,i)=>!cleared.has(i)):room+1);
+window.addEventListener('keydown',e=>{
+ if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&/^Digit[1-7]$/.test(e.code)){
+  e.preventDefault();turn(+e.code.slice(-1)-1,e.shiftKey?-1:1);
+ }
+});
+$('dust').innerHTML=times(215,i=>'<circle cx="'+(25+i*163.5%759)+'" cy="'+(20+(i*i*0.2+i*153.2)%546)+'" fill="#e3eeff" opacity="'+(.11+i%5/23)+'" r=".85"/>');
+switchRoom(0);
+</script></body></html>
